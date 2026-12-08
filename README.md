@@ -58,19 +58,12 @@ Download the VMamba-T checkpoint and save it to `weights/vssm/vssm_tiny_0230_ckp
 
 Run the commands from the repository root. Set `CHECKPOINT` to your trained JFRDet checkpoint before evaluation.
 
-**Single GPU**
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python tools/train.py "$CONFIG"
 CUDA_VISIBLE_DEVICES=0 python tools/test.py "$CONFIG" "$CHECKPOINT"
 ```
 
-**Four GPUs**
-
-```bash
-CUDA_VISIBLE_DEVICES=0,1,2,3 bash tools/dist_train.sh "$CONFIG" 4
-CUDA_VISIBLE_DEVICES=0,1,2,3 bash tools/dist_test.sh "$CONFIG" "$CHECKPOINT" 4
-```
 
 ## Acknowledgements
 
