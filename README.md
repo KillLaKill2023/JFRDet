@@ -4,26 +4,31 @@ Official implementation of **Bridging Severe Cross-Modal Misalignment: End-to-En
 
 ## Installation
 
-Create a Linux environment with Python 3.10, CUDA 11.8, and PyTorch 2.1.2. The Python dependencies are listed in [requirements.txt](requirements.txt).
-
-Run the following commands from the JFRDet repository root. [PyTorch installation](https://pytorch.org/get-started/previous-versions/) · [MMCV installation](https://mmcv.readthedocs.io/en/2.x/get_started/installation.html)
+Create a Conda environment and install PyTorch with CUDA 11.8.
 
 ```bash
 conda create -n jfrdet python=3.10 -y
 conda activate jfrdet
-
-python -m pip install torch==2.1.2 torchvision==0.16.2 \
-    --index-url https://download.pytorch.org/whl/cu118
-
-python -m pip install pip==24.0
-python -m pip install openmim numpy==1.26.4 packaging wheel ninja
-mim install mmcv==2.1.0
-
-python -m pip install -r requirements.txt
-python -m pip install -e . --no-deps
+conda install pytorch==2.1.2 torchvision==0.16.2 pytorch-cuda=11.8 -c pytorch -c nvidia
 ```
 
-Build the VMamba Selective Scan extension with the CUDA toolkit and `nvcc` available. [VMamba installation](https://github.com/MzeroMiko/VMamba/blob/main/assets/get_started.md)
+Install the OpenMMLab dependencies.
+
+```bash
+pip install openmim numpy==1.26.4
+mim install mmengine==0.10.5
+mim install mmcv==2.1.0
+mim install mmdet==3.3.0
+```
+
+Install `selective_scan==0.0.2` using the [VMamba installation guide](https://github.com/MzeroMiko/VMamba/blob/main/assets/get_started.md).
+
+Finally, install JFRDet from the repository root.
+
+```bash
+pip install -r requirements.txt
+pip install -e . --no-deps
+```
 
 ## Dataset
 
@@ -43,9 +48,7 @@ parent/
     └── ...
 ```
 
-The validation and test directories use the same layout with `val` and `test` prefixes. For each sample, both images, both annotation files, and the transformation JSON share the same filename stem. The training pipeline reads `resize_ratio` from the JSON to adjust the alignment matrix.
-
-If DVMA is stored elsewhere, set `data_root` in the [dataset configuration](configs/_base_/datasets/DvTrans.py).
+The validation and test directories use the same layout with `val` and `test` prefixes.
 
 ## Pretrained Backbone
 
