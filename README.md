@@ -66,6 +66,7 @@ CUDA_VISIBLE_DEVICES=0 python tools/test.py "$CONFIG" "$CHECKPOINT"
 
 We thank the authors of the following projects for making their code publicly available.
 
+- [DroneVehicle](https://github.com/VisDrone/DroneVehicle)
 - [DMM](https://github.com/Another-0/DMM)
 - [MMRotate](https://github.com/open-mmlab/mmrotate)
 - [VMamba](https://github.com/MzeroMiko/VMamba)
