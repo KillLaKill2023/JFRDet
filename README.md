@@ -33,6 +33,8 @@ pip install -e . --no-deps
 
 **DVMA** is derived from transformed DroneVehicle image pairs. It excludes pairs with large offsets between infrared annotations projected into the RGB view and the corresponding RGB annotations. DVMA contains 17,092 training pairs, 1,383 validation pairs, and 8,509 test pairs. [DroneVehicle](https://github.com/VisDrone/DroneVehicle)
 
+[Download DVMA (Google Drive)](https://drive.google.com/drive/folders/1h-BsTxaO-NzVMiIOYlD0vDQqXFfqB2yC?usp=sharing)
+
 Place the separately distributed `DVMA` directory alongside `JFRDet`.
 
 ```text
